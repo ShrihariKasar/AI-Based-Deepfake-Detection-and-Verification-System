@@ -1,91 +1,29 @@
 {% extends "base.html" %}
 
 {% block title %}Report Crime (Coming Soon) | AI-Based Deepfake Detection and Verification System{% endblock %}
+{% block page_label %}Escalation Portal{% endblock %}
 
 {% block content %}
 <div class="container py-4">
     <div class="row justify-content-center">
         <div class="col-lg-7 col-md-9 text-center">
-            
             <div class="forensic-card p-5">
                 <div style="width: 60px; height: 60px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: var(--amber-warning); font-size: 1.8rem; margin-bottom: 1.5rem;">
                     <i class="bi bi-tools"></i>
                 </div>
 
-                <div class="forensic-header-tag text-warning">FEATURE SCHEDULED FOR FUTURE RELEASE</div>
-                <h3 class="fw-bold mb-2">Law Enforcement & Cybercrime Escalation Portal</h3>
+                <div class="forensic-header-tag text-warning mb-2">FEATURE SCHEDULED FOR FUTURE RELEASE</div>
+                <h3 class="fw-bold mb-2">Law Enforcement &amp; Cybercrime Escalation Portal</h3>
                 <p class="text-secondary mx-auto mb-4" style="max-width: 520px;">
                     The direct police reporting and cybercrime escalation module is currently undergoing legal compliance and jurisdiction API integration. This capability will be activated in an upcoming platform release.
                 </p>
 
                 <div class="d-flex justify-content-center gap-3">
                     <a href="{{ url_for('home') }}" class="btn btn-forensic-primary">
-                        <i class="bi bi-arrow-left me-1"></i> Return to Scan Center
+                        <i class="bi bi-arrow-left"></i> Return to Scan Center
                     </a>
                 </div>
             </div>
-
-            <!--
-            ========================================================================
-            [CODE COMMENTED OUT - FEATURE TO BE RELEASED AFTERWARDS]
-            The complete complaint filing form implementation is preserved below for reactivation:
-            ========================================================================
-
-            <form method="POST" action="{{ url_for('submit_complaint') }}" enctype="multipart/form-data">
-                {% if linked_scan %}
-                    <input type="hidden" name="scan_id" value="{{ linked_scan.id }}">
-                {% endif %}
-
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label text-secondary small fw-semibold">Victim / Complainant Full Name *</label>
-                        <input type="text" name="name" class="forensic-input" placeholder="Legal full name" required>
-                    </div>
-
-                    <div class="col-md-3">
-                        <label class="form-label text-secondary small fw-semibold">Age *</label>
-                        <input type="number" name="age" class="forensic-input" placeholder="Age" min="1" max="120" required>
-                    </div>
-
-                    <div class="col-md-3">
-                        <label class="form-label text-secondary small fw-semibold">Gender *</label>
-                        <select name="gender" class="forensic-input" required>
-                            <option value="" disabled selected>Select</option>
-                            <option value="Female">Female</option>
-                            <option value="Male">Male</option>
-                            <option value="Non-Binary">Non-Binary</option>
-                            <option value="Prefer Not to Disclose">Prefer Not to Disclose</option>
-                        </select>
-                    </div>
-
-                    <div class="col-md-6">
-                        <label class="form-label text-secondary small fw-semibold">Contact Mobile Number *</label>
-                        <input type="tel" name="mobile" class="forensic-input" placeholder="10-digit mobile number" required pattern="[0-9]{10,15}">
-                    </div>
-
-                    <div class="col-md-6">
-                        <label class="form-label text-secondary small fw-semibold">Supplementary Evidence File (Optional)</label>
-                        <input type="file" name="file" class="forensic-input" accept="image/*,video/*">
-                    </div>
-
-                    <div class="col-12">
-                        <label class="form-label text-secondary small fw-semibold">Incident Narrative & Impact Description *</label>
-                        <textarea name="desc" class="forensic-input" rows="4" placeholder="Describe the incident: where the synthetic media was posted, identity distortion details, suspect handles/platforms, and impact..." required></textarea>
-                    </div>
-                </div>
-
-                <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top border-secondary border-opacity-25">
-                    <a href="{{ url_for('home') }}" class="btn btn-forensic-outline">
-                        <i class="bi bi-arrow-left me-1"></i> Cancel / Back
-                    </a>
-                    <button type="submit" class="btn btn-forensic-danger px-4">
-                        <i class="bi bi-send-fill me-1"></i> Submit Official Incident Report
-                    </button>
-                </div>
-            </form>
-            ========================================================================
-            -->
-
         </div>
     </div>
 </div>

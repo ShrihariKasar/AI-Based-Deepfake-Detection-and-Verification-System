@@ -4,26 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}AI-Based Deepfake Detection and Verification System{% endblock %}</title>
-    
-    <!-- Google Fonts: Inter & JetBrains Mono -->
+
+    <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
     <!-- Bootstrap 5 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-    
-    <!-- Custom Cyber-Forensics Design System -->
+
+    <!-- Custom Forensic Lab Design System -->
     <link href="{{ url_for('static', filename='css/forensics.css') }}" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/chatbot.css') }}" rel="stylesheet">
-    
-    <!-- Instant Theme Bootstrap (Prevents theme flash) -->
+
+    <!-- Instant Theme Bootstrap -->
     <script>
         (function() {
-            var savedTheme = localStorage.getItem('forensic_theme');
-            if (!savedTheme || savedTheme === 'obsidian' || savedTheme === 'sapphire') {
-                savedTheme = 'nebula';
+            var validThemes = ['arctic', 'daylight', 'crimson', 'cobalt'];
+            var savedTheme = localStorage.getItem('deepguard_ui_theme');
+            if (!savedTheme || validThemes.indexOf(savedTheme) === -1) {
+                savedTheme = 'arctic';
             }
             document.documentElement.setAttribute('data-theme', savedTheme);
         })();
@@ -32,132 +33,176 @@
 </head>
 <body>
 
-    <!-- TOP NAVIGATION -->
-    <nav class="forensic-nav d-flex justify-content-between align-items-center">
-        <div class="d-flex align-items-center gap-3">
-            <a href="{{ url_for('home') }}" class="brand-badge">
-                <div class="brand-logo-icon">
-                    <i class="bi bi-shield-lock-fill text-white"></i>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleLabSidebar(false)"></div>
+
+    <div class="lab-shell">
+        <!-- LEFT COMMAND RAIL -->
+        <aside class="lab-sidebar" id="labSidebar">
+            <a href="{{ url_for('home') }}" class="lab-sidebar-brand">
+                <div class="brand-emblem">
+                    <i class="bi bi-fingerprint"></i>
                 </div>
-                <span>AI-BASED DEEPFAKE <span style="color: var(--cyan-primary); font-weight: 500;">DETECTION & VERIFICATION SYSTEM</span></span>
+                <div class="brand-title-wrap">
+                    <span class="brand-title-main">DEEPFAKE VERIFY</span>
+                    <span class="brand-title-sub">FORENSIC LAB v2.4</span>
+                </div>
             </a>
 
-            <div class="system-status-beacon d-none d-md-inline-flex">
-                <span class="status-dot"></span>
-                <span>RESNET-18 &bull; GRAD-CAM ACTIVE</span>
-            </div>
-        </div>
+            <nav class="lab-sidebar-nav">
+                <div class="sidebar-section-label">Verification Lab</div>
 
-        <div class="d-flex align-items-center gap-2">
-            <a href="{{ url_for('home') }}" class="nav-link-forensic {% if request.endpoint == 'home' %}active{% endif %}">
-                <i class="bi bi-cpu me-1"></i> Scan Center
-            </a>
-            
-            {% if session.get('user_id') %}
-            <a href="{{ url_for('history') }}" class="nav-link-forensic {% if request.endpoint == 'history' %}active{% endif %}">
-                <i class="bi bi-clock-history me-1"></i> History
-            </a>
-            {% endif %}
+                <a href="{{ url_for('home') }}" class="sidebar-link {% if request.endpoint == 'home' %}active{% endif %}">
+                    <i class="bi bi-upc-scan"></i>
+                    <span>Media Scan Center</span>
+                </a>
 
-            {# [FEATURE COMING SOON] Report Crime module temporarily disabled for future release
-            <a href="{{ url_for('complaint') }}" class="nav-link-forensic {% if request.endpoint == 'complaint' %}active{% endif %}">
-                <i class="bi bi-shield-exclamation me-1"></i> Report Crime
-            </a>
-            #}
-
-            {% if session.get('role') == 'admin' or session.get('admin') %}
-            <a href="{{ url_for('admin_panel') }}" class="nav-link-forensic text-warning {% if 'admin' in request.endpoint %}active{% endif %}">
-                <i class="bi bi-speedometer2 me-1"></i> Admin Panel
-            </a>
-            {% endif %}
-
-            <!-- Theme Switcher Dropdown -->
-            <div class="dropdown ms-1">
-                <button class="theme-switcher-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Switch UI Theme">
-                    <i class="bi bi-palette-fill text-accent"></i>
-                    <span id="current-theme-label" class="d-none d-lg-inline">Theme</span>
-                </button>
-                <ul class="dropdown-menu dropdown-menu-end theme-dropdown-menu">
-                    <li><h6 class="dropdown-header font-monospace text-muted" style="font-size: 0.68rem; letter-spacing: 0.05em;">FORENSIC THEMES</h6></li>
-                    <li><button type="button" class="dropdown-item theme-dropdown-item" onclick="setForensicTheme('nebula')">
-                        <span class="rounded-circle" style="background: #8b5cf6; width: 10px; height: 10px; display: inline-block; box-shadow: 0 0 8px #8b5cf6;"></span>
-                        <span>Cosmic Nebula (Default)</span>
-                    </button></li>
-                    <li><button type="button" class="dropdown-item theme-dropdown-item" onclick="setForensicTheme('light')">
-                        <span class="rounded-circle" style="background: #4f46e5; width: 10px; height: 10px; display: inline-block; border: 1px solid #ccc;"></span>
-                        <span>Executive Light Studio</span>
-                    </button></li>
-                    <li><button type="button" class="dropdown-item theme-dropdown-item" onclick="setForensicTheme('emerald')">
-                        <span class="rounded-circle" style="background: #10b981; width: 10px; height: 10px; display: inline-block; box-shadow: 0 0 8px #10b981;"></span>
-                        <span>Tactical Emerald</span>
-                    </button></li>
-                    <li><button type="button" class="dropdown-item theme-dropdown-item" onclick="setForensicTheme('amber')">
-                        <span class="rounded-circle" style="background: #f59e0b; width: 10px; height: 10px; display: inline-block; box-shadow: 0 0 8px #f59e0b;"></span>
-                        <span>Solar Amber</span>
-                    </button></li>
-                </ul>
-            </div>
-
-            <div class="ms-2 ps-2 border-start border-secondary d-flex align-items-center gap-2">
                 {% if session.get('user_id') %}
+                <a href="{{ url_for('history') }}" class="sidebar-link {% if request.endpoint == 'history' %}active{% endif %}">
+                    <i class="bi bi-journal-check"></i>
+                    <span>Audit Trail &amp; History</span>
+                </a>
+                {% endif %}
+
+                {% if session.get('role') == 'admin' or session.get('admin') %}
+                <div class="sidebar-section-label mt-2">Administration</div>
+                <a href="{{ url_for('admin_panel') }}" class="sidebar-link {% if 'admin' in request.endpoint %}active{% endif %}">
+                    <i class="bi bi-sliders2-vertical"></i>
+                    <span>Admin Control Console</span>
+                </a>
+                {% endif %}
+
+                <div class="sidebar-section-label mt-2">Account &amp; Access</div>
+
+                {% if session.get('user_id') %}
+                <div class="px-3 py-2 rounded-3 mb-1" style="background: var(--bg-surface); border: 1px solid var(--border-subtle);">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-person-badge-fill text-accent fs-5"></i>
+                        <div class="overflow-hidden">
+                            <div class="fw-semibold text-primary text-truncate" style="font-size: 0.84rem;">{{ session.get('username') }}</div>
+                            <div class="font-monospace text-muted" style="font-size: 0.66rem;">{{ session.get('role')|upper }} CLEARANCE</div>
+                        </div>
+                    </div>
+                </div>
+                <a href="{{ url_for('logout') }}" class="sidebar-link text-danger">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Sign Out</span>
+                </a>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="sidebar-link {% if request.endpoint == 'login' %}active{% endif %}">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    <span>Analyst Sign In</span>
+                </a>
+                <a href="{{ url_for('register') }}" class="sidebar-link {% if request.endpoint == 'register' %}active{% endif %}">
+                    <i class="bi bi-person-plus"></i>
+                    <span>Create Account</span>
+                </a>
+                {% endif %}
+            </nav>
+
+            <div class="lab-sidebar-footer">
+                <div class="engine-status-card">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="status-pulse-dot"></span>
+                        <span class="text-primary fw-semibold">ENGINE ONLINE</span>
+                    </div>
+                    <div class="text-secondary" style="font-size: 0.66rem;">ResNet-18 &bull; Grad-CAM XAI</div>
+                    <div class="text-muted" style="font-size: 0.64rem;">ISO/IEC 27037 Ready</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <div class="lab-main-wrapper">
+            <!-- TOP UTILITY BAR -->
+            <header class="lab-topbar">
+                <div class="d-flex align-items-center gap-3">
+                    <button type="button" class="sidebar-toggle-btn" onclick="toggleLabSidebar(true)" aria-label="Open Navigation">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <div class="topbar-breadcrumb">
+                        <i class="bi bi-shield-check text-accent"></i>
+                        <span class="d-none d-sm-inline">AI-Based Deepfake Detection &amp; Verification System</span>
+                        <span class="text-muted d-none d-md-inline">/</span>
+                        <span class="text-primary fw-semibold d-none d-md-inline">{% block page_label %}Workspace{% endblock %}</span>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <!-- Theme Switcher Dropdown -->
                     <div class="dropdown">
-                        <button class="btn btn-sm btn-forensic-outline dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                            <i class="bi bi-person-circle me-1 text-info"></i> {{ session.get('username') }}
+                        <button class="theme-switcher-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Switch UI Theme">
+                            <i class="bi bi-palette2 text-accent"></i>
+                            <span id="current-theme-label" class="d-none d-sm-inline">Arctic Teal</span>
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end shadow border border-secondary border-opacity-25" style="background: var(--bg-surface-elevated, #10192e);">
-                            <li><h6 class="dropdown-header font-monospace text-muted">{{ session.get('role')|upper }} CLEARANCE</h6></li>
-                            <li><a class="dropdown-item py-2" href="{{ url_for('history') }}"><i class="bi bi-clock-history me-2 text-info"></i>My Scans</a></li>
-                            <li><hr class="dropdown-divider border-secondary border-opacity-25"></li>
-                            <li><a class="dropdown-item py-2 text-danger" href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+                        <ul class="dropdown-menu dropdown-menu-end theme-dropdown-menu">
+                            <li><h6 class="dropdown-header font-monospace text-muted" style="font-size: 0.68rem; letter-spacing: 0.05em;">LAB COLOR THEMES</h6></li>
+                            <li><button type="button" class="dropdown-item theme-dropdown-item" onclick="setForensicTheme('arctic')">
+                                <span class="rounded-circle" style="background: #14b8a6; width: 10px; height: 10px; display: inline-block; box-shadow: 0 0 8px #14b8a6;"></span>
+                                <span>Arctic Teal (Default)</span>
+                            </button></li>
+                            <li><button type="button" class="dropdown-item theme-dropdown-item" onclick="setForensicTheme('daylight')">
+                                <span class="rounded-circle" style="background: #0d9488; width: 10px; height: 10px; display: inline-block; border: 1px solid #cbd5e1;"></span>
+                                <span>Alabaster Daylight</span>
+                            </button></li>
+                            <li><button type="button" class="dropdown-item theme-dropdown-item" onclick="setForensicTheme('crimson')">
+                                <span class="rounded-circle" style="background: #f43f5e; width: 10px; height: 10px; display: inline-block; box-shadow: 0 0 8px #f43f5e;"></span>
+                                <span>Crimson Carbon</span>
+                            </button></li>
+                            <li><button type="button" class="dropdown-item theme-dropdown-item" onclick="setForensicTheme('cobalt')">
+                                <span class="rounded-circle" style="background: #3b82f6; width: 10px; height: 10px; display: inline-block; box-shadow: 0 0 8px #3b82f6;"></span>
+                                <span>Cobalt Blueprint</span>
+                            </button></li>
                         </ul>
                     </div>
-                {% else %}
-                    <a href="{{ url_for('login') }}" class="btn btn-sm btn-forensic-outline">
-                        <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
-                    </a>
-                    <a href="{{ url_for('register') }}" class="btn btn-sm btn-forensic-primary">
-                        Register
-                    </a>
-                {% endif %}
-            </div>
-        </div>
-    </nav>
 
-    <!-- FLASH MESSAGES -->
-    <div class="container mt-3">
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    {% set alert_type = 'danger' if category in ['danger', 'error'] else ('warning' if category == 'warning' else ('info' if category == 'info' else 'success')) %}
-                    <div class="alert alert-{{ alert_type }} forensic-alert forensic-alert-{{ alert_type }} alert-dismissible fade show border-0 shadow-sm" role="alert">
-                        <i class="bi bi-info-circle-fill me-2"></i> {{ message }}
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+                    {% if not session.get('user_id') %}
+                    <a href="{{ url_for('login') }}" class="btn btn-sm btn-forensic-outline d-none d-sm-inline-flex">Sign In</a>
+                    <a href="{{ url_for('register') }}" class="btn btn-sm btn-forensic-primary d-none d-sm-inline-flex">Register</a>
+                    {% else %}
+                    <a href="{{ url_for('home') }}" class="btn btn-sm btn-forensic-primary">
+                        <i class="bi bi-plus-lg"></i> <span class="d-none d-sm-inline">New Scan</span>
+                    </a>
+                    {% endif %}
+                </div>
+            </header>
+
+            <!-- FLASH MESSAGES -->
+            <div class="container-fluid px-3 px-lg-4 mt-3">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            {% set alert_type = 'danger' if category in ['danger', 'error'] else ('warning' if category == 'warning' else ('info' if category == 'info' else 'success')) %}
+                            <div class="alert alert-{{ alert_type }} forensic-alert alert-dismissible fade show border-0 shadow-sm mb-2" role="alert">
+                                <i class="bi bi-info-circle-fill me-2"></i> {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <main class="flex-grow-1 px-3 px-lg-4 py-3">
+                {% block content %}{% endblock %}
+            </main>
+
+            <!-- FOOTER -->
+            <footer class="lab-footer">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+                    <div>
+                        <strong>AI-Based Deepfake Detection and Verification System</strong> &copy; 2026
                     </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-    </div>
-
-    <!-- MAIN BODY -->
-    <main class="flex-grow-1 py-4">
-        {% block content %}{% endblock %}
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="forensic-footer">
-        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-            <div>
-                <strong>AI-Based Deepfake Detection and Verification System</strong> &copy; 2026. All rights reserved.
-            </div>
-            <div class="d-flex gap-3 font-monospace" style="font-size: 0.75rem;">
-                <span>STATUS: OPERATIONAL</span>
-                <span>|</span>
-                <span>MODEL: RESNET-18 (XAI GRAD-CAM)</span>
-                <span>|</span>
-                <span>STANDARDS: ISO/IEC 27037 FORENSIC READY</span>
-            </div>
+                    <div class="d-flex flex-wrap gap-3 font-monospace" style="font-size: 0.72rem;">
+                        <span>STATUS: OPERATIONAL</span>
+                        <span>|</span>
+                        <span>BACKBONE: RESNET-18</span>
+                        <span>|</span>
+                        <span>XAI: GRAD-CAM</span>
+                    </div>
+                </div>
+            </footer>
         </div>
-    </footer>
+    </div>
 
     <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -166,7 +211,6 @@
     <!-- DEEPGUARD AI FORENSIC ASSISTANT CHATBOT -->
     <!-- ========================================== -->
 
-    <!-- Floating Chat Trigger Button (Icon Only) -->
     <div id="deepguard-chat-trigger" class="deepguard-chat-trigger" title="Ask AI Deepfake Assistant" aria-label="AI Deepfake Assistant">
         <div class="trigger-avatar">
             <i class="bi bi-robot"></i>
@@ -174,18 +218,14 @@
         </div>
     </div>
 
-    <!-- Chatbot Main Modal Widget -->
     <div id="deepguard-chat-widget" class="deepguard-chat-widget" role="dialog" aria-label="AI Deepfake Assistant">
-        <!-- Chat Header -->
         <div class="chat-header">
             <div class="chat-header-identity">
                 <div class="chat-header-avatar">
                     <i class="bi bi-shield-lock-fill"></i>
                 </div>
                 <div class="chat-header-text">
-                    <h6>
-                        <span>AI Forensics Assistant</span>
-                    </h6>
+                    <h6><span>AI Forensics Assistant</span></h6>
                     <div class="chat-status-pill">
                         <span class="chat-status-dot"></span>
                         <span>ONLINE &bull; RESNET-18 EXPERT</span>
@@ -209,12 +249,8 @@
             </div>
         </div>
 
-        <!-- Chat Body Messages -->
-        <div class="chat-body" id="chat-body-messages">
-            <!-- Messages populated dynamically via JavaScript -->
-        </div>
+        <div class="chat-body" id="chat-body-messages"></div>
 
-        <!-- Typing Indicator (Hidden by default) -->
         <div class="chat-message-row bot-row typing-indicator-row" id="chat-typing-indicator">
             <div class="message-avatar bot-avatar-icon">
                 <i class="bi bi-shield-check"></i>
@@ -226,12 +262,8 @@
             </div>
         </div>
 
-        <!-- Quick Action Prompt Suggestions -->
-        <div class="chat-suggestions-wrapper" id="chat-suggestions-container">
-            <!-- Chips rendered dynamically -->
-        </div>
+        <div class="chat-suggestions-wrapper" id="chat-suggestions-container"></div>
 
-        <!-- Chat Footer & Input Form -->
         <div class="chat-footer">
             <form id="chat-input-form" class="chat-input-form" autocomplete="off">
                 <input type="text" id="chat-input-field" class="chat-input-field" placeholder="Ask anything about this system (e.g., how to register, how scan works)..." required />
@@ -245,31 +277,43 @@
         </div>
     </div>
 
-    <!-- Theme Controller Script -->
+    <!-- Shell & Theme Controller Script -->
     <script>
+        function toggleLabSidebar(open) {
+            var sidebar = document.getElementById('labSidebar');
+            var backdrop = document.getElementById('sidebarBackdrop');
+            if (!sidebar || !backdrop) return;
+            if (open) {
+                sidebar.classList.add('open');
+                backdrop.classList.add('show');
+            } else {
+                sidebar.classList.remove('open');
+                backdrop.classList.remove('show');
+            }
+        }
+
         function setForensicTheme(theme) {
-            if (theme === 'obsidian' || theme === 'sapphire') {
-                theme = 'nebula';
+            var validThemes = ['arctic', 'daylight', 'crimson', 'cobalt'];
+            if (validThemes.indexOf(theme) === -1) {
+                theme = 'arctic';
             }
             document.documentElement.setAttribute('data-theme', theme);
-            localStorage.setItem('forensic_theme', theme);
-            const labelEl = document.getElementById('current-theme-label');
+            localStorage.setItem('deepguard_ui_theme', theme);
+            var labelEl = document.getElementById('current-theme-label');
             if (labelEl) {
-                const names = {
-                    'nebula': 'Nebula',
-                    'light': 'Light Studio',
-                    'emerald': 'Emerald',
-                    'amber': 'Amber'
+                var names = {
+                    'arctic': 'Arctic Teal',
+                    'daylight': 'Daylight',
+                    'crimson': 'Crimson',
+                    'cobalt': 'Cobalt'
                 };
                 labelEl.textContent = names[theme] || 'Theme';
             }
         }
+
         document.addEventListener('DOMContentLoaded', function() {
-            var current = localStorage.getItem('forensic_theme');
-            if (!current || current === 'obsidian' || current === 'sapphire') {
-                current = 'nebula';
-            }
-            setForensicTheme(current);
+            var current = localStorage.getItem('deepguard_ui_theme');
+            setForensicTheme(current || 'arctic');
         });
     </script>
 

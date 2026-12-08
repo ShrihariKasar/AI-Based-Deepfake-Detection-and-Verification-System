@@ -1,56 +1,65 @@
 {% extends "base.html" %}
 
 {% block title %}Sign In | AI-Based Deepfake Detection and Verification System{% endblock %}
+{% block page_label %}Analyst Sign In{% endblock %}
 
 {% block content %}
-<div class="container py-5">
+<div class="container py-4">
     <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
-            <div class="forensic-card p-4 p-md-5">
-                <div class="text-center mb-4">
-                    <div class="brand-logo-icon mx-auto mb-3" style="width: 52px; height: 52px; font-size: 1.5rem;">
-                        <i class="bi bi-shield-lock-fill text-white"></i>
+        <div class="col-xl-9 col-lg-10">
+            <div class="auth-split-card">
+                <!-- Left Info Aside -->
+                <div class="auth-split-aside">
+                    <div>
+                        <div class="brand-emblem mb-4" style="width: 48px; height: 48px; font-size: 1.4rem;">
+                            <i class="bi bi-shield-lock-fill"></i>
+                        </div>
+                        <div class="forensic-header-tag mb-2">FORENSIC ACCESS GATEWAY</div>
+                        <h3 class="fw-bold mb-2">Verified Analyst Portal</h3>
+                        <p class="text-secondary small mb-4" style="line-height: 1.6;">
+                            Sign in to access persistent forensic scan history, download cryptographic SHA-256 verification dossiers, and manage audit trails.
+                        </p>
                     </div>
-                    <div class="forensic-header-tag"><i class="bi bi-key-fill me-1"></i> AUTHENTICATION GATEWAY</div>
-                    <h3 class="fw-bold mb-1" style="letter-spacing: -0.01em;">Analyst Portal Sign In</h3>
-                    <p class="text-secondary small">Enter credentials to access digital forensics dossiers</p>
+
+                    <div class="p-3 rounded-3 font-monospace small" style="background: var(--bg-surface); border: 1px solid var(--border-accent);">
+                        <div class="text-accent fw-bold mb-1"><i class="bi bi-info-circle-fill me-1"></i> Default Credentials</div>
+                        <div class="text-primary">Username: <span class="text-accent">admin</span></div>
+                        <div class="text-primary">Password: <span class="text-accent">admin123</span></div>
+                    </div>
                 </div>
 
-                <form method="POST" action="{{ url_for('login') }}">
-                    <div class="mb-3">
-                        <label class="form-label text-secondary small fw-semibold">Username</label>
-                        <div class="position-relative">
-                            <input type="text" name="username" class="forensic-input ps-5" placeholder="e.g. analyst_01 or admin" required autofocus>
-                            <i class="bi bi-person position-absolute text-muted" style="left: 16px; top: 50%; transform: translateY(-50%); font-size: 1.1rem;"></i>
-                        </div>
-                    </div>
+                <!-- Right Sign In Form -->
+                <div class="auth-split-form">
+                    <h4 class="fw-bold mb-1">Sign In to Workstation</h4>
+                    <p class="text-secondary small mb-4">Enter your analyst or administrator credentials</p>
 
-                    <div class="mb-4">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <label class="form-label text-secondary small fw-semibold mb-0">Password</label>
+                    <form method="POST" action="{{ url_for('login') }}">
+                        <div class="mb-3">
+                            <label class="form-label text-secondary small fw-semibold">Username</label>
+                            <div class="position-relative">
+                                <input type="text" name="username" class="forensic-input ps-5" placeholder="e.g. analyst_01 or admin" required autofocus>
+                                <i class="bi bi-person position-absolute text-muted" style="left: 16px; top: 50%; transform: translateY(-50%); font-size: 1.1rem;"></i>
+                            </div>
                         </div>
-                        <div class="position-relative">
-                            <input type="password" name="password" class="forensic-input ps-5" placeholder="Enter password" required>
-                            <i class="bi bi-lock position-absolute text-muted" style="left: 16px; top: 50%; transform: translateY(-50%); font-size: 1.1rem;"></i>
+
+                        <div class="mb-4">
+                            <label class="form-label text-secondary small fw-semibold">Password</label>
+                            <div class="position-relative">
+                                <input type="password" name="password" class="forensic-input ps-5" placeholder="Enter password" required>
+                                <i class="bi bi-lock position-absolute text-muted" style="left: 16px; top: 50%; transform: translateY(-50%); font-size: 1.1rem;"></i>
+                            </div>
                         </div>
-                    </div>
 
-                    <button type="submit" class="btn btn-forensic-primary w-100 justify-content-center py-2 mb-3">
-                        <i class="bi bi-unlock-fill me-1"></i> Authenticate & Enter
-                    </button>
+                        <button type="submit" class="btn btn-forensic-primary w-100 justify-content-center py-2 mb-3">
+                            <i class="bi bi-unlock-fill"></i> Authenticate &amp; Enter
+                        </button>
 
-                    <div class="p-3 rounded mb-3 small font-monospace text-secondary" style="background: rgba(14, 165, 233, 0.06); border: 1px solid rgba(14, 165, 233, 0.2);">
-                        <div class="d-flex align-items-center gap-1 text-info mb-1 fw-bold">
-                            <i class="bi bi-info-circle-fill"></i> Default System Credentials:
+                        <div class="text-center text-secondary small pt-2">
+                            Don't have an account yet?
+                            <a href="{{ url_for('register') }}" class="text-accent fw-semibold text-decoration-none">Create Analyst Profile</a>
                         </div>
-                        <div class="text-light">User: <b class="text-info">admin</b> | Pass: <b class="text-info">admin123</b></div>
-                    </div>
-
-                    <div class="text-center text-secondary small pt-2">
-                        Don't have an account yet? 
-                        <a href="{{ url_for('register') }}" class="text-info fw-semibold text-decoration-none">Create Analyst Profile</a>
-                    </div>
-                </form>
+                    </form>
+                </div>
             </div>
         </div>
     </div>

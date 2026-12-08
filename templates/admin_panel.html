@@ -1,43 +1,45 @@
 {% extends "base.html" %}
 
 {% block title %}Admin Control Center | AI-Based Deepfake Detection and Verification System{% endblock %}
+{% block page_label %}Admin Control Console{% endblock %}
 
 {% block content %}
-<div class="container-fluid px-lg-5">
-    
+<div class="container-fluid px-0">
     <!-- Admin Header -->
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
-        <div>
-            <div class="forensic-header-tag text-warning"><i class="bi bi-shield-lock-fill me-1"></i> RESTRICTED ACCESS &bull; LEVEL 4 CLEARANCE</div>
-            <h2 class="fw-bold mb-0">Forensic Laboratory Administration & Triage</h2>
-        </div>
-        <div class="d-flex gap-2 mt-3 mt-md-0">
-            <span class="badge bg-dark border border-warning text-warning p-2 font-monospace">
-                <i class="bi bi-database-check me-1"></i> DB: {{ stats.db_type }}
-            </span>
-            <a href="{{ url_for('logout') }}" class="btn btn-sm btn-forensic-outline text-danger border-danger-subtle">
-                <i class="bi bi-box-arrow-right me-1"></i> Terminate Session
-            </a>
+    <div class="forensic-card mb-4 p-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+            <div>
+                <div class="forensic-header-tag text-warning mb-1"><i class="bi bi-shield-lock-fill"></i> RESTRICTED ACCESS &bull; LEVEL 4 CLEARANCE</div>
+                <h2 class="fw-bold mb-0">Forensic Laboratory Administration &amp; Triage</h2>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge border border-warning text-warning p-2 font-monospace" style="background: var(--bg-surface);">
+                    <i class="bi bi-database-check me-1"></i> DB: {{ stats.db_type }}
+                </span>
+                <a href="{{ url_for('logout') }}" class="btn btn-sm btn-forensic-outline text-danger">
+                    <i class="bi bi-box-arrow-right"></i> Terminate Session
+                </a>
+            </div>
         </div>
     </div>
 
     <!-- KPI Telemetry Cards -->
     <div class="row g-3 mb-4">
-        <div class="col-md-6 col-lg-3">
-            <div class="forensic-card p-3" style="border-top: 3px solid var(--cyan-primary);">
+        <div class="col-md-6 col-xl-3">
+            <div class="forensic-card p-3" style="border-left: 4px solid var(--accent-primary);">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <div class="text-secondary small font-monospace">TOTAL SCANS</div>
-                        <h3 class="fw-bold mb-0 text-light">{{ stats.total_scans }}</h3>
+                        <h3 class="fw-bold mb-0 text-primary">{{ stats.total_scans }}</h3>
                     </div>
-                    <div class="fs-2 text-info"><i class="bi bi-activity"></i></div>
+                    <div class="fs-2 text-accent"><i class="bi bi-activity"></i></div>
                 </div>
                 <div class="mt-2 text-muted small">Aggregate verified media files</div>
             </div>
         </div>
 
-        <div class="col-md-6 col-lg-3">
-            <div class="forensic-card p-3" style="border-top: 3px solid var(--rose-danger);">
+        <div class="col-md-6 col-xl-3">
+            <div class="forensic-card p-3" style="border-left: 4px solid var(--rose-danger);">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <div class="text-secondary small font-monospace">DEEPFAKES FLAGGED</div>
@@ -49,8 +51,8 @@
             </div>
         </div>
 
-        <div class="col-md-6 col-lg-3">
-            <div class="forensic-card p-3" style="border-top: 3px solid var(--emerald-safe);">
+        <div class="col-md-6 col-xl-3">
+            <div class="forensic-card p-3" style="border-left: 4px solid var(--emerald-safe);">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <div class="text-secondary small font-monospace">AUTHENTIC MEDIA</div>
@@ -62,14 +64,14 @@
             </div>
         </div>
 
-        <div class="col-md-6 col-lg-3">
-            <div class="forensic-card p-3" style="border-top: 3px solid #8b5cf6;">
+        <div class="col-md-6 col-xl-3">
+            <div class="forensic-card p-3" style="border-left: 4px solid var(--accent-secondary);">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <div class="text-secondary small font-monospace">NEURAL ENGINE</div>
-                        <h3 class="fw-bold mb-0 text-light" style="font-size: 1.45rem;">ResNet-18</h3>
+                        <h3 class="fw-bold mb-0 text-primary" style="font-size: 1.45rem;">ResNet-18</h3>
                     </div>
-                    <div class="fs-2" style="color: #a78bfa;"><i class="bi bi-cpu-fill"></i></div>
+                    <div class="fs-2 text-accent"><i class="bi bi-cpu-fill"></i></div>
                 </div>
                 <div class="mt-2 text-muted small">Layer-4 Grad-CAM Operational</div>
             </div>
@@ -78,15 +80,8 @@
 
     <!-- Admin Master Tabs -->
     <div class="forensic-card p-0 overflow-hidden">
-        <div class="p-3 border-bottom border-secondary border-opacity-25 bg-dark bg-opacity-50">
+        <div class="p-3 border-bottom" style="border-color: var(--border-subtle) !important; background: var(--bg-surface-elevated);">
             <ul class="nav nav-pills nav-pills-forensic mb-0" id="adminTabs" role="tablist">
-                <!-- [FEATURE COMING SOON] Complaints triage tab disabled for future release
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="tab-complaints" data-bs-toggle="pill" data-bs-target="#content-complaints" type="button" role="tab">
-                        <i class="bi bi-shield-exclamation me-1"></i> Complaints Triage ({{ complaints|length }})
-                    </button>
-                </li>
-                -->
                 <li class="nav-item" role="presentation">
                     <button class="nav-link active" id="tab-scans" data-bs-toggle="pill" data-bs-target="#content-scans" type="button" role="tab">
                         <i class="bi bi-radar me-1"></i> Scans Audit Feed ({{ scans|length }})
@@ -94,95 +89,19 @@
                 </li>
                 <li class="nav-item" role="presentation">
                     <button class="nav-link" id="tab-users" data-bs-toggle="pill" data-bs-target="#content-users" type="button" role="tab">
-                        <i class="bi bi-people me-1"></i> Personnel & Users ({{ users|length }})
+                        <i class="bi bi-people me-1"></i> Personnel &amp; Users ({{ users|length }})
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
                     <button class="nav-link" id="tab-telemetry" data-bs-toggle="pill" data-bs-target="#content-telemetry" type="button" role="tab">
-                        <i class="bi bi-cpu me-1"></i> Model & System Telemetry
+                        <i class="bi bi-cpu me-1"></i> Model &amp; System Telemetry
                     </button>
                 </li>
             </ul>
         </div>
 
         <div class="tab-content p-3">
-            
-            <!--
-            ========================================================================
-            [FEATURE COMING SOON] TAB 1: COMPLAINTS TRIAGE (To be enabled in future update)
-            ========================================================================
-            <div class="tab-pane fade" id="content-complaints" role="tabpanel">
-                {% if complaints and complaints|length > 0 %}
-                <div class="table-responsive">
-                    <table class="forensic-table">
-                        <thead>
-                            <tr>
-                                <th>Incident ID</th>
-                                <th>Complainant</th>
-                                <th>Contact Mobile</th>
-                                <th>Incident Narrative</th>
-                                <th>Evidence</th>
-                                <th>Status</th>
-                                <th class="text-end">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for c in complaints %}
-                            <tr>
-                                <td class="font-monospace text-warning fw-bold">#CMP-{{ '%04d' % c.id }}</td>
-                                <td>
-                                    <div class="fw-bold text-light">{{ c.name }}</div>
-                                    <div class="text-muted small">Age: {{ c.age or 'N/A' }} | {{ c.gender or 'N/A' }}</div>
-                                </td>
-                                <td class="font-monospace text-secondary">{{ c.mobile }}</td>
-                                <td style="max-width: 250px;">
-                                    <div class="text-truncate small text-light" title="{{ c.description }}">
-                                        {{ c.description }}
-                                    </div>
-                                </td>
-                                <td>
-                                    {% if c.image %}
-                                        <button type="button" class="btn btn-sm btn-forensic-outline" onclick="openEvidenceModal('/uploads/{{ c.image }}', '{{ c.image }}')">
-                                            <i class="bi bi-paperclip me-1"></i> View Proof
-                                        </button>
-                                    {% else %}
-                                        <span class="text-muted small">No file</span>
-                                    {% endif %}
-                                </td>
-                                <td>
-                                    {% if c.status == 'Resolved' %}
-                                        <span class="badge bg-success text-white px-2 py-1"><i class="bi bi-check-all me-1"></i>Resolved</span>
-                                    {% elif c.status == 'Under Investigation' %}
-                                        <span class="badge bg-info text-dark px-2 py-1"><i class="bi bi-hourglass-split me-1"></i>Investigating</span>
-                                    {% else %}
-                                        <span class="badge bg-warning text-dark px-2 py-1"><i class="bi bi-exclamation-circle me-1"></i>Pending</span>
-                                    {% endif %}
-                                </td>
-                                <td class="text-end">
-                                    <div class="d-flex justify-content-end gap-1">
-                                        {% if c.status != 'Resolved' %}
-                                            <a href="{{ url_for('resolve_complaint', id=c.id) }}" class="btn btn-sm btn-success" title="Mark Resolved">
-                                                <i class="bi bi-check-lg"></i> Resolve
-                                            </a>
-                                        {% endif %}
-                                        <a href="{{ url_for('delete_complaint_admin', id=c.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Permanently delete complaint record?');" title="Delete">
-                                            <i class="bi bi-trash"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-                {% else %}
-                    <div class="text-center py-4 text-muted">No citizen or user complaints logged.</div>
-                {% endif %}
-            </div>
-            ========================================================================
-            -->
-
-            <!-- TAB: SCANS AUDIT FEED (ACTIVE) -->
+            <!-- TAB 1: SCANS AUDIT FEED -->
             <div class="tab-pane fade show active" id="content-scans" role="tabpanel">
                 {% if scans and scans|length > 0 %}
                 <div class="table-responsive">
@@ -202,25 +121,21 @@
                             {% for s in scans %}
                             {% set is_fake = "Fake" in s.verdict or "Deepfake" in s.verdict %}
                             <tr>
-                                <td class="font-monospace text-info fw-bold">SMDS-DF-{{ '%05d' % s.id }}</td>
+                                <td class="font-monospace text-accent fw-bold">SMDS-DF-{{ '%05d' % s.id }}</td>
+                                <td><div class="text-primary small">{{ s.full_name or s.username or 'Anonymous' }}</div></td>
+                                <td class="text-primary small font-monospace">{{ s.original_name }}</td>
                                 <td>
-                                    <div class="text-light small">{{ s.full_name or s.username or 'Anonymous' }}</div>
-                                </td>
-                                <td class="text-light small font-monospace">{{ s.original_name }}</td>
-                                <td>
-                                    <span class="badge-verdict {{ 'badge-fake' if is_fake else 'badge-real' }}" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">
+                                    <span class="badge-verdict {{ 'badge-fake' if is_fake else 'badge-real' }}" style="padding: 0.2rem 0.55rem; font-size: 0.74rem;">
                                         {{ s.verdict }}
                                     </span>
                                 </td>
-                                <td class="font-monospace fw-bold {{ 'text-danger' if is_fake else 'text-success' }}">
-                                    {{ s.confidence }}%
-                                </td>
+                                <td class="font-monospace fw-bold {{ 'text-danger' if is_fake else 'text-success' }}">{{ s.confidence }}%</td>
                                 <td class="text-secondary small font-monospace">{{ s.created_at }}</td>
                                 <td class="text-end">
                                     <a href="{{ url_for('view_result', scan_id=s.id) }}" class="btn btn-sm btn-forensic-outline" title="Inspect">
                                         <i class="bi bi-eye"></i>
                                     </a>
-                                    <a href="{{ url_for('download_report', scan_id=s.id) }}" class="btn btn-sm btn-forensic-outline text-info" title="PDF">
+                                    <a href="{{ url_for('download_report', scan_id=s.id) }}" class="btn btn-sm btn-forensic-outline text-accent" title="PDF">
                                         <i class="bi bi-file-earmark-pdf"></i>
                                     </a>
                                 </td>
@@ -234,7 +149,7 @@
                 {% endif %}
             </div>
 
-            <!-- TAB 3: REGISTERED USERS -->
+            <!-- TAB 2: REGISTERED USERS -->
             <div class="tab-pane fade" id="content-users" role="tabpanel">
                 {% if users and users|length > 0 %}
                 <div class="table-responsive">
@@ -255,15 +170,15 @@
                             {% for u in users %}
                             <tr>
                                 <td class="font-monospace text-secondary">#USR-{{ '%04d' % u.id }}</td>
-                                <td class="fw-bold text-light">{{ u.username }}</td>
+                                <td class="fw-bold text-primary">{{ u.username }}</td>
                                 <td>{{ u.full_name or 'N/A' }}</td>
                                 <td class="font-monospace text-secondary">{{ u.email }}</td>
                                 <td>
-                                    <span class="badge {{ 'bg-warning text-dark' if u.role == 'admin' else 'bg-dark border border-secondary text-secondary' }}">
+                                    <span class="badge {{ 'bg-warning text-dark' if u.role == 'admin' else 'border text-secondary' }}" style="{% if u.role != 'admin' %}background: var(--bg-surface); border-color: var(--border-subtle) !important;{% endif %}">
                                         {{ u.role|upper }}
                                     </span>
                                 </td>
-                                <td class="font-monospace fw-bold text-info">{{ u.scan_count }}</td>
+                                <td class="font-monospace fw-bold text-accent">{{ u.scan_count }}</td>
                                 <td class="text-secondary small font-monospace">{{ u.created_at }}</td>
                                 <td class="text-end">
                                     {% if u.username != 'admin' and u.id != session.get('user_id') %}
@@ -286,32 +201,32 @@
                 {% endif %}
             </div>
 
-            <!-- TAB 4: SYSTEM & MODEL TELEMETRY -->
+            <!-- TAB 3: SYSTEM & MODEL TELEMETRY -->
             <div class="tab-pane fade" id="content-telemetry" role="tabpanel">
                 <div class="row g-3">
                     <div class="col-md-6">
                         <div class="forensic-card p-3">
                             <span class="forensic-header-tag">INFERENCE ENGINE TELEMETRY</span>
                             <div class="d-flex flex-column gap-2 mt-3 font-monospace small">
-                                <div class="d-flex justify-content-between pb-1 border-bottom border-secondary border-opacity-25">
+                                <div class="d-flex justify-content-between pb-1 border-bottom" style="border-color: var(--border-subtle) !important;">
                                     <span class="text-secondary">Core Framework:</span>
-                                    <span class="text-light">PyTorch 2.14.0 + TorchVision 0.29.0</span>
+                                    <span class="text-primary">PyTorch 2.14.0 + TorchVision 0.29.0</span>
                                 </div>
-                                <div class="d-flex justify-content-between pb-1 border-bottom border-secondary border-opacity-25">
+                                <div class="d-flex justify-content-between pb-1 border-bottom" style="border-color: var(--border-subtle) !important;">
                                     <span class="text-secondary">Model Architecture:</span>
-                                    <span class="text-light">ResNet-18 Deep Convolutional Network</span>
+                                    <span class="text-primary">ResNet-18 Deep Convolutional Network</span>
                                 </div>
-                                <div class="d-flex justify-content-between pb-1 border-bottom border-secondary border-opacity-25">
+                                <div class="d-flex justify-content-between pb-1 border-bottom" style="border-color: var(--border-subtle) !important;">
                                     <span class="text-secondary">Model Checkpoint:</span>
-                                    <span class="text-info">model/best_resnet.pth (44.8 MB)</span>
+                                    <span class="text-accent">model/best_resnet.pth (44.8 MB)</span>
                                 </div>
-                                <div class="d-flex justify-content-between pb-1 border-bottom border-secondary border-opacity-25">
+                                <div class="d-flex justify-content-between pb-1 border-bottom" style="border-color: var(--border-subtle) !important;">
                                     <span class="text-secondary">Explainability Engine:</span>
                                     <span class="text-success">Grad-CAM (Layer 4 Activation Tensor)</span>
                                 </div>
                                 <div class="d-flex justify-content-between">
                                     <span class="text-secondary">Face Detection Cascade:</span>
-                                    <span class="text-light">OpenCV Haar Cascade + Dynamic ROI Framing</span>
+                                    <span class="text-primary">OpenCV Haar Cascade + Dynamic ROI Framing</span>
                                 </div>
                             </div>
                         </div>
@@ -319,34 +234,33 @@
 
                     <div class="col-md-6">
                         <div class="forensic-card p-3">
-                            <span class="forensic-header-tag">STORAGE & SYSTEM SECURITY</span>
+                            <span class="forensic-header-tag">STORAGE &amp; SYSTEM SECURITY</span>
                             <div class="d-flex flex-column gap-2 mt-3 font-monospace small">
-                                <div class="d-flex justify-content-between pb-1 border-bottom border-secondary border-opacity-25">
+                                <div class="d-flex justify-content-between pb-1 border-bottom" style="border-color: var(--border-subtle) !important;">
                                     <span class="text-secondary">Database Backend:</span>
                                     <span class="text-warning">{{ stats.db_type }} Database</span>
                                 </div>
-                                <div class="d-flex justify-content-between pb-1 border-bottom border-secondary border-opacity-25">
+                                <div class="d-flex justify-content-between pb-1 border-bottom" style="border-color: var(--border-subtle) !important;">
                                     <span class="text-secondary">Password Security:</span>
-                                    <span class="text-light">PBKDF2-HMAC-SHA256 (Salted)</span>
+                                    <span class="text-primary">PBKDF2-HMAC-SHA256 (Salted)</span>
                                 </div>
-                                <div class="d-flex justify-content-between pb-1 border-bottom border-secondary border-opacity-25">
+                                <div class="d-flex justify-content-between pb-1 border-bottom" style="border-color: var(--border-subtle) !important;">
                                     <span class="text-secondary">Dossier PDF Engine:</span>
-                                    <span class="text-light">ReportLab 4.4.10</span>
+                                    <span class="text-primary">ReportLab 4.4.10</span>
                                 </div>
-                                <div class="d-flex justify-content-between pb-1 border-bottom border-secondary border-opacity-25">
+                                <div class="d-flex justify-content-between pb-1 border-bottom" style="border-color: var(--border-subtle) !important;">
                                     <span class="text-secondary">Integrity Verification:</span>
-                                    <span class="text-light">SHA-256 Checksumming on upload</span>
+                                    <span class="text-primary">SHA-256 Checksumming on upload</span>
                                 </div>
                                 <div class="d-flex justify-content-between">
                                     <span class="text-secondary">Max Media Cap:</span>
-                                    <span class="text-light">25MB (Images) / 50MB (Videos)</span>
+                                    <span class="text-primary">25MB (Images) / 50MB (Videos)</span>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 </div>
@@ -354,12 +268,12 @@
 <!-- EVIDENCE VIEWER MODAL -->
 <div class="modal fade" id="evidenceModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content forensic-card border-secondary">
-            <div class="modal-header border-secondary">
+        <div class="modal-content forensic-card">
+            <div class="modal-header" style="border-color: var(--border-subtle);">
                 <h5 class="modal-title fw-bold" id="modalFileName">Complaint Evidence File</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <div class="modal-body text-center p-3" style="background: #000;">
+            <div class="modal-body text-center p-3" style="background: var(--bg-surface);">
                 <img id="modalImg" class="img-fluid rounded" style="display:none; max-height:500px;" alt="Evidence">
                 <video id="modalVideo" controls class="img-fluid rounded" style="display:none; max-height:500px;"></video>
             </div>
